@@ -1,0 +1,115 @@
+.header {
+  background: #1a3a6b;
+  color: white;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header h1 { margin: 0; cursor: pointer; font-size: 26px; }
+
+.nav { display: flex; gap: 10px; align-items: center; }
+.nav button {
+  padding: 8px 18px;
+  background: white;
+  color: #1a3a6b;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.nav button:hover { background: #e3ecfa; }
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding: 25px;
+  flex-wrap: wrap;
+}
+.search-box input {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 220px;
+}
+.search-box button {
+  padding: 12px 25px;
+  font-size: 16px;
+  background: #e65100;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.message { text-align: center; color: #c62828; font-size: 17px; }
+
+.train-list {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+.train-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+.train-card h3 { margin: 0 0 8px; color: #1a3a6b; }
+.train-card p { margin: 4px 0; }
+
+.book-btn {
+  margin-top: 10px;
+  padding: 10px 22px;
+  background: #e65100;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.cancel-btn {
+  margin-top: 10px;
+  padding: 9px 20px;
+  background: white;
+  color: #c62828;
+  border: 1px solid #c62828;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.form-box {
+  max-width: 380px;
+  margin: 50px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.form-box h2 { margin: 0 0 10px; color: #1a3a6b; text-align: center; }
+.form-box input, .form-box select {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: white;
+}
+.form-box button {
+  padding: 12px;
+  font-size: 16px;
+  background: #e65100;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.form-box p { text-align: center; margin: 0; }
+.link { color: #1a3a6b; cursor: pointer; font-weight: bold; }
