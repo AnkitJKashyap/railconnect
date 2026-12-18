@@ -15,15 +15,15 @@ function ForgotPassword({ goToLogin }) {
 
   return (
     <div className="form-box">
-      <h2>Password bhool gaye?</h2>
-      <input placeholder="Apna email" value={email}
+      <h2>Forgot Password?</h2>
+      <input placeholder="Your email" value={email}
         onChange={e => setEmail(e.target.value)} />
-      <input placeholder="Naya password" type="password" value={newPassword}
+      <input placeholder="New password" type="password" value={newPassword}
         onChange={e => setNewPassword(e.target.value)} />
       {error && <p className="message">{error}</p>}
       {done && <p style={{ color: 'green', textAlign: 'center' }}>{done}</p>}
-      <button onClick={handleSubmit}>Password Badlo</button>
-      <p><span className="link" onClick={goToLogin}>Login pe wapas jao</span></p>
+      <button onClick={handleSubmit}>Reset Password</button>
+      <p><span className="link" onClick={goToLogin}>Back to Login</span></p>
     </div>
   )
 }

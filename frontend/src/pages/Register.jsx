@@ -15,8 +15,8 @@ function Register({ onLogin, goToLogin }) {
 
   return (
     <div className="form-box">
-      <h2>Account banao</h2>
-      <input placeholder="Poora naam" value={form.name}
+      <h2>Create Account</h2>
+      <input placeholder="Full name" value={form.name}
         onChange={e => change('name', e.target.value)} />
       <input placeholder="Email" value={form.email}
         onChange={e => change('email', e.target.value)} />
