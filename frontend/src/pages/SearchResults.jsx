@@ -13,7 +13,7 @@ function SearchResults({ searchInfo, onBook, goHome }) {
         setTrains(data)
         setMessage(data.length === 0 ? 'No trains found on this route' : '')
       })
-      .catch(() => setMessage('Backend is not running. Please start the project in Eclipse'))
+      .catch(() => setMessage('Unable to connect to the server. Please try again later.'))
   }, [])
 
   const fareOf = (train) => train.fareSleeper

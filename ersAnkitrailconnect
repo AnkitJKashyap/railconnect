@@ -1,0 +1,106 @@
+warning: in the working copy of 'frontend/src/pages/Login.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/pages/Register.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/pages/SearchResults.jsx', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/backend/src/main/java/com/ankit/service/AuthService.java b/backend/src/main/java/com/ankit/service/AuthService.java[m
+[1mindex f1b80f9..a170da1 100644[m
+[1m--- a/backend/src/main/java/com/ankit/service/AuthService.java[m
+[1m+++ b/backend/src/main/java/com/ankit/service/AuthService.java[m
+[36m@@ -1,4 +1,4 @@[m
+[31m-package com.ankit.service;[m
+[32m+[m[32m﻿package com.ankit.service;[m
+ [m
+ import com.ankit.model.User;[m
+ import com.ankit.repository.UserRepository;[m
+[36m@@ -32,9 +32,9 @@[m [mpublic class AuthService {[m
+     [m
+     public String resetPassword(String email, String newPassword) {[m
+         User user = repo.findByEmail(email)[m
+[31m-                .orElseThrow(() -> new RuntimeException("Is email se koi account nahi hai"));[m
+[32m+[m[32m                .orElseThrow(() -> new RuntimeException("No account found with this email"));[m
+         user.setPassword(newPassword);[m
+         repo.save(user);[m
+[31m-        return "Password badal gaya, ab login karo";[m
+[32m+[m[32m        return "Password updated successfully. Please login.";[m
+     }[m
+ }[m
+\ No newline at end of file[m
+[1mdiff --git a/frontend/src/pages/Login.jsx b/frontend/src/pages/Login.jsx[m
+[1mindex 5a253d5..085df73 100644[m
+[1m--- a/frontend/src/pages/Login.jsx[m
+[1m+++ b/frontend/src/pages/Login.jsx[m
+[36m@@ -1,4 +1,4 @@[m
+[31m-import { useState } from 'react'[m
+[32m+[m[32m﻿import { useState } from 'react'[m
+ import { loginUser } from '../services/api'[m
+ [m
+ function Login({ onLogin, goToRegister, goToForgot }) {[m
+[36m@@ -14,7 +14,7 @@[m [mfunction Login({ onLogin, goToRegister, goToForgot }) {[m
+ [m
+   return ([m
+     <div className="form-box">[m
+[31m-      <h2>Login karo</h2>[m
+[32m+[m[32m      <h2>Login</h2>[m
+       <input placeholder="Email" value={email}[m
+         onChange={e => setEmail(e.target.value)} />[m
+       <input placeholder="Password" type="password" value={password}[m
+[36m@@ -22,7 +22,7 @@[m [mfunction Login({ onLogin, goToRegister, goToForgot }) {[m
+       {error && <p className="message">{error}</p>}[m
+       <button onClick={handleLogin}>Login</button>[m
+       <p><span className="link" onClick={goToForgot}>Forgot Password?</span></p>[m
+[31m-      <p>Account nahi hai? <span className="link" onClick={goToRegister}>Register karo</span></p>[m
+[32m+[m[32m      <p>Don't have an account? <span className="link" onClick={goToRegister}>Register</span></p>[m
+     </div>[m
+   )[m
+ }[m
+[1mdiff --git a/frontend/src/pages/Register.jsx b/frontend/src/pages/Register.jsx[m
+[1mindex 753dfba..fbc09cb 100644[m
+[1m--- a/frontend/src/pages/Register.jsx[m
+[1m+++ b/frontend/src/pages/Register.jsx[m
+[36m@@ -1,4 +1,4 @@[m
+[31m-import { useState } from 'react'[m
+[32m+[m[32m﻿import { useState } from 'react'[m
+ import { registerUser } from '../services/api'[m
+ [m
+ function Register({ onLogin, goToLogin }) {[m
+[36m@@ -26,7 +26,7 @@[m [mfunction Register({ onLogin, goToLogin }) {[m
+         onChange={e => change('password', e.target.value)} />[m
+       {error && <p className="message">{error}</p>}[m
+       <button onClick={handleRegister}>Register</button>[m
+[31m-      <p>Account hai? <span className="link" onClick={goToLogin}>Login karo</span></p>[m
+[32m+[m[32m      <p>Already have an account? <span className="link" onClick={goToLogin}>Login</span></p>[m
+     </div>[m
+   )[m
+ }[m
+[1mdiff --git a/frontend/src/pages/SearchResults.jsx b/frontend/src/pages/SearchResults.jsx[m
+[1mindex ab4d411..7125997 100644[m
+[1m--- a/frontend/src/pages/SearchResults.jsx[m
+[1m+++ b/frontend/src/pages/SearchResults.jsx[m
+[36m@@ -1,4 +1,4 @@[m
+[31m-import { useState, useEffect } from 'react'[m
+[32m+[m[32m﻿import { useState, useEffect } from 'react'[m
+ import TrainCard from '../components/TrainCard'[m
+ import { searchTrains } from '../services/api'[m
+ [m
+[36m@@ -13,7 +13,7 @@[m [mfunction SearchResults({ searchInfo, onBook, goHome }) {[m
+         setTrains(data)[m
+         setMessage(data.length === 0 ? 'No trains found on this route' : '')[m
+       })[m
+[31m-      .catch(() => setMessage('Backend is not running. Please start the project in Eclipse'))[m
+[32m+[m[32m      .catch(() => setMessage('Unable to connect to the server. Please try again later.'))[m
+   }, [])[m
+ [m
+   const fareOf = (train) => train.fareSleeper[m
+[36m@@ -53,11 +53,11 @@[m [mfunction SearchResults({ searchInfo, onBook, goHome }) {[m
+   return ([m
+     <div className="train-list" style={{ paddingTop: '25px', marginTop: 0 }}>[m
+       <span onClick={goHome} style={{ cursor: 'pointer', color: '#1a3a6b', fontWeight: 'bold' }}>[m
+[31m-        ← Back[m
+[32m+[m[32m        â† Back[m
+       </span>[m
+ [m
+       <h2 style={{ color: '#1a3a6b', margin: '15px 0 5px' }}>[m
+[31m-        {searchInfo.source} → {searchInfo.destination}[m
+[32m+[m[32m        {searchInfo.source} â†’ {searchInfo.destination}[m
+       </h2>[m
+       <p style={{ color: '#555', margin: '0 0 15px' }}>[m
+         Date: {searchInfo.date} | {trains.length} train(s) found[m

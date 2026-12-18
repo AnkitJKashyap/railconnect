@@ -32,9 +32,9 @@ public class AuthService {
     
     public String resetPassword(String email, String newPassword) {
         User user = repo.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Is email se koi account nahi hai"));
+                .orElseThrow(() -> new RuntimeException("No account found with this email"));
         user.setPassword(newPassword);
         repo.save(user);
-        return "Password badal gaya, ab login karo";
+        return "Password updated successfully. Please login.";
     }
 }

@@ -14,7 +14,7 @@ function Login({ onLogin, goToRegister, goToForgot }) {
 
   return (
     <div className="form-box">
-      <h2>Login karo</h2>
+      <h2>Login</h2>
       <input placeholder="Email" value={email}
         onChange={e => setEmail(e.target.value)} />
       <input placeholder="Password" type="password" value={password}
@@ -22,7 +22,7 @@ function Login({ onLogin, goToRegister, goToForgot }) {
       {error && <p className="message">{error}</p>}
       <button onClick={handleLogin}>Login</button>
       <p><span className="link" onClick={goToForgot}>Forgot Password?</span></p>
-      <p>Account nahi hai? <span className="link" onClick={goToRegister}>Register karo</span></p>
+      <p>Don't have an account? <span className="link" onClick={goToRegister}>Register</span></p>
     </div>
   )
 }

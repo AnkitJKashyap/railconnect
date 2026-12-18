@@ -26,7 +26,7 @@ function Register({ onLogin, goToLogin }) {
         onChange={e => change('password', e.target.value)} />
       {error && <p className="message">{error}</p>}
       <button onClick={handleRegister}>Register</button>
-      <p>Account hai? <span className="link" onClick={goToLogin}>Login karo</span></p>
+      <p>Already have an account? <span className="link" onClick={goToLogin}>Login</span></p>
     </div>
   )
 }
